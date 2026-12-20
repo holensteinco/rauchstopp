@@ -422,8 +422,8 @@ const ACH = [
   ['day3', '🔥', 'Serie', '3 Tage am Stück im Limit', 'streak', 3],
   ['day7', '🏅', 'Wochensieger', '7 Tage am Stück im Limit', 'streak', 7],
   ['day30', '👑', 'Monatsmeister', '30 Tage am Stück im Limit', 'streak', 30],
-  ['gap2', '⏱️', 'Pause', '2 Std ohne Zigarette', 'gap', 2],
-  ['gap8', '🌙', 'Langer Atem', '8 Std ohne Zigarette', 'gap', 8],
+  ['gap2', '⏱️', 'Pause', '2 Std Pause zwischen zwei Zigaretten', 'dayGap', 2],
+  ['gap8', '🌙', 'Langer Atem', '8 Std Pause tagsüber, Nacht zählt nicht', 'dayGap', 8],
   ['free1', '🌱', 'Ein Tag', '24 Std rauchfrei', 'gap', 24],
   ['free3', '🌿', 'Drei Tage', '3 Tage rauchfrei', 'gap', 72],
   ['free7', '🌳', 'Eine Woche', '7 Tage rauchfrei', 'gap', 168],
@@ -460,6 +460,10 @@ function stats() {
   // längste Pause (inkl. laufender)
   let gap = 0, prev = startTs();
   for (const x of [...times, now]) { gap = Math.max(gap, x - prev); prev = x; }
+  // Pause am selben Tag (ohne Nacht und ohne Zeit vor dem Start)
+  let dayGap = 0;
+  for (let i = 1; i < times.length; i++) if (dayKey(times[i]) === dayKey(times[i - 1])) dayGap = Math.max(dayGap, times[i] - times[i - 1]);
+  if (last && dayKey(last) === t) dayGap = Math.max(dayGap, now - last);
   // Ersparnis gegenüber vorher, heute anteilig
   let avoided = 0, good = 0, zero = 0, run = 0, best = 0;
   for (let i = 0; i < n; i++) {
@@ -471,7 +475,7 @@ function stats() {
   const c = count(t), lim = limitFor(t);
   avoided += S.base * Math.min(1, (now - Math.max(new Date(t + 'T00:00').getTime(), startTs())) / D) - c;
   avoided = Math.max(0, avoided);
-  const st = { t, now, n, c, lim, last, gap: gap / H, freeMs: now - (last ?? startTs()), avoided, saved: avoided * S.price,
+  const st = { t, now, n, c, lim, last, gap: gap / H, dayGap: dayGap / H, freeMs: now - (last ?? startTs()), avoided, saved: avoided * S.price,
     good, zero, streak: best, curStreak: run, res: S.cravings.length, trig: Object.keys(S.trig).length, one: 1, times };
   // XP & Level
   const unlocked = Object.keys(S.ach).length;
@@ -482,7 +486,7 @@ function stats() {
   return st;
 }
 const prog = (a, st) => Math.min(1, st[a[4]] / a[5]);
-const tagOf = a => { const [, , , , m, t] = a; return m === 'one' ? 'Start' : m === 'res' ? t + '×' : m === 'streak' ? (t === 1 ? '1 Tag' : t + ' Tage') : m === 'gap' ? (t < 24 ? t + ' Std' : t / 24 === 1 ? '1 Tag' : t / 24 + ' Tage') : m === 'saved' ? t + '.–' : t + ''; };
+const tagOf = a => { const [, , , , m, t] = a; return m === 'one' ? 'Start' : m === 'res' ? t + '×' : m === 'streak' ? (t === 1 ? '1 Tag' : t + ' Tage') : m === 'gap' || m === 'dayGap' ? (t < 24 ? t + ' Std' : t / 24 === 1 ? '1 Tag' : t / 24 + ' Tage') : m === 'saved' ? t + '.–' : t + ''; };
 const shortAgo = ms => ms < H ? Math.round(ms / 6e4) + ' Min' : ms < D ? Math.round(ms / H) + ' Std' : ms < 14 * D ? Math.round(ms / D) + ' Tage' : ms < 60 * D ? Math.round(ms / 7 / D) + ' Wo' : ms < 365 * D ? Math.round(ms / 30 / D) + ' Mt' : Math.round(ms / 365 / D) + (ms >= 730 * D ? ' Jahre' : ' Jahr');
 
 // ---------- Belohnungen ----------
@@ -515,6 +519,7 @@ function render(silent) {
   if (!S.setup) return;
 
   let st = stats();
+  if (!S.fix1) { for (const a of ACH) if (a[4] === 'dayGap' && S.ach[a[0]] && prog(a, st) < 1) delete S.ach[a[0]]; S.fix1 = 1; save(); st = stats(); }
   if (checkAch(st, silent)) st = stats();
   if (prevLevel !== null && st.level > prevLevel && !silent) { toast('Lv ' + st.level, 'Neues Level', st.lvlName); confetti(); }
   prevLevel = st.level;
