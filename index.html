@@ -141,6 +141,7 @@ nav button.on span{filter:none;opacity:1}
 .timerow{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.timerow input{width:auto;flex:1;font-size:17px;padding:10px 12px}
 .cig{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cig:last-child{border:0}
 .cig input{width:118px;font-size:17px;padding:8px 10px}.cig span{flex:1;font-size:14px;color:var(--slate)}.cig button{font-size:20px;padding:6px 10px;color:var(--slate)}
+.seg{display:flex;gap:6px;background:var(--mist);border-radius:14px;padding:4px;margin:12px 0 8px}.seg button{flex:1;padding:11px;border-radius:11px;font-weight:600;color:var(--slate)}.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .sheetrow{display:flex;gap:10px}.sheetrow button{flex:1;padding:12px;border-radius:12px;font-weight:600}
 .sheetrow .undo{background:var(--ember-soft);color:var(--ember)}
 .sheetrow .ok{background:var(--mist)}
@@ -308,7 +309,8 @@ nav button.on span{filter:none;opacity:1}
 <div class="sheet" id="trigSheet" role="dialog" aria-label="Auslöser wählen">
   <div class="grab"></div>
   <b style="font:700 18px var(--disp)">Zigarette erfasst. Was war der Auslöser?</b>
-  <div class="timerow"><label for="sheetTime" style="margin:0">Zeitpunkt</label><input id="sheetTime" type="time"></div>
+  <div class="seg" role="radiogroup" aria-label="Zeitpunkt"><button id="tNow" class="on" role="radio">Jetzt</button><button id="tPick" role="radio">Uhrzeit wählen</button></div>
+  <div class="timerow" id="pickRow" hidden><input id="sheetTime" type="time" aria-label="Uhrzeit"></div>
   <div class="chips" id="chips"></div>
   <div class="sheetrow"><button class="undo" id="undo">Rückgängig</button><button class="ok" id="skip">Überspringen</button></div>
 </div>
@@ -587,7 +589,8 @@ function render(silent) {
 
 // ---------- Erfassen ----------
 let lastAdded = null, sheetTimer = null;
-function openSheet() { if (lastAdded) $('sheetTime').value = hm(lastAdded); $('trigSheet').classList.add('open'); clearTimeout(sheetTimer); sheetTimer = setTimeout(closeSheet, 8000); }
+function setMode(pick) { $('tNow').classList.toggle('on', !pick); $('tPick').classList.toggle('on', pick); $('pickRow').hidden = !pick; }
+function openSheet(pick = false) { setMode(pick); if (lastAdded) $('sheetTime').value = hm(lastAdded); $('trigSheet').classList.add('open'); clearTimeout(sheetTimer); sheetTimer = setTimeout(closeSheet, 8000); }
 function closeSheet() { $('trigSheet').classList.remove('open'); clearTimeout(sheetTimer); }
 function addCig() {
   const t = today(), ts = Date.now();
@@ -625,6 +628,11 @@ function moveCig(oldTs, newTs) {
   return newTs;
 }
 $('sheetTime').onfocus = () => clearTimeout(sheetTimer);
+$('tPick').onclick = () => { clearTimeout(sheetTimer); setMode(true); $('sheetTime').focus(); try { $('sheetTime').showPicker(); } catch (e) {} };
+$('tNow').onclick = () => {
+  setMode(false);
+  if (lastAdded && dayKey(lastAdded) === today()) { moveCig(lastAdded, Date.now()); $('sheetTime').value = hm(lastAdded); save(); render(); }
+};
 $('sheetTime').onchange = e => {
   if (!lastAdded || !e.target.value) return;
   let t = atTime(dayKey(lastAdded), e.target.value);
@@ -652,7 +660,7 @@ $('entAdd').onclick = () => {
   const day = $('entDay').value || today();
   let t = day === today() ? Date.now() : atTime(day, '12:00');
   t = moveCig(-1, t); lastAdded = t;
-  save(); render(); openSheet();
+  save(); render(); openSheet(day !== today());
 };
 
 // ---------- Rauchlust-SOS ----------
