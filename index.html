@@ -138,6 +138,9 @@ nav button.on span{filter:none;opacity:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chip{padding:10px 14px;border-radius:99px;background:var(--mist);border:1px solid var(--line);font-size:15px}
 .chip:active{background:var(--ember-soft)}
+.timerow{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.timerow input{width:auto;flex:1;font-size:17px;padding:10px 12px}
+.cig{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.cig:last-child{border:0}
+.cig input{width:118px;font-size:17px;padding:8px 10px}.cig span{flex:1;font-size:14px;color:var(--slate)}.cig button{font-size:20px;padding:6px 10px;color:var(--slate)}
 .sheetrow{display:flex;gap:10px}.sheetrow button{flex:1;padding:12px;border-radius:12px;font-weight:600}
 .sheetrow .undo{background:var(--ember-soft);color:var(--ember)}
 .sheetrow .ok{background:var(--mist)}
@@ -238,6 +241,11 @@ nav button.on span{filter:none;opacity:1}
     <div class="panel"><div class="hours" id="hours"></div><div class="hlab"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div>
     <h2>Deine Auslöser</h2>
     <div class="panel" id="trigs"></div>
+    <h2>Einträge bearbeiten</h2>
+    <div class="panel">
+      <div class="timerow"><input id="entDay" type="date" aria-label="Tag wählen"><button class="chip" id="entAdd">+ Nacherfassen</button></div>
+      <div id="entList"></div>
+    </div>
     <h2>Rauchlust besiegt</h2>
     <div class="panel"><span class="num" style="font-size:28px;font-weight:700" id="resCount">0</span> <span class="mut">Mal widerstanden</span></div>
   </section>
@@ -300,6 +308,7 @@ nav button.on span{filter:none;opacity:1}
 <div class="sheet" id="trigSheet" role="dialog" aria-label="Auslöser wählen">
   <div class="grab"></div>
   <b style="font:700 18px var(--disp)">Zigarette erfasst. Was war der Auslöser?</b>
+  <div class="timerow"><label for="sheetTime" style="margin:0">Zeitpunkt</label><input id="sheetTime" type="time"></div>
   <div class="chips" id="chips"></div>
   <div class="sheetrow"><button class="undo" id="undo">Rückgängig</button><button class="ok" id="skip">Überspringen</button></div>
 </div>
@@ -566,6 +575,10 @@ function render(silent) {
     return `<div class="ms ${p >= 1 ? '' : 'lock'}"><div class="e">${e}</div><div class="t"><b>${txt}</b><span class="mut">${p >= 1 ? '✓ erreicht' : 'nach ' + ago(ms) + ', noch ' + dur(ms - st.freeMs)}</span>${p < 1 ? `<div class="bar"><i style="width:${p * 100}%"></i></div>` : ''}</div></div>`;
   }).join('');
 
+  if (!$('entDay').value) $('entDay').value = st.t;
+  $('entDay').max = st.t;
+  if (!document.activeElement?.closest('#entList')) renderEntries();
+
   if (view !== 'set' || !document.activeElement?.closest('#v-set')) {
     $('eBase').value = S.base; $('ePrice').value = S.price; $('eQuit').value = S.quit;
     $('eWish').value = S.wish || ''; $('eWishP').value = S.wishPrice || '';
@@ -574,7 +587,7 @@ function render(silent) {
 
 // ---------- Erfassen ----------
 let lastAdded = null, sheetTimer = null;
-function openSheet() { $('trigSheet').classList.add('open'); clearTimeout(sheetTimer); sheetTimer = setTimeout(closeSheet, 8000); }
+function openSheet() { if (lastAdded) $('sheetTime').value = hm(lastAdded); $('trigSheet').classList.add('open'); clearTimeout(sheetTimer); sheetTimer = setTimeout(closeSheet, 8000); }
 function closeSheet() { $('trigSheet').classList.remove('open'); clearTimeout(sheetTimer); }
 function addCig() {
   const t = today(), ts = Date.now();
@@ -596,6 +609,50 @@ $('undo').onclick = () => {
     delete S.trig[lastAdded]; lastAdded = null; save(); render(true);
   }
   closeSheet();
+};
+
+// ---------- Zeit anpassen / nacherfassen ----------
+const hm = t => new Date(t).toTimeString().slice(0, 5);
+const atTime = (day, time) => new Date(day + 'T' + time).getTime();
+function moveCig(oldTs, newTs) {
+  const all = new Set(Object.values(S.days).flat());
+  while (all.has(newTs) && newTs !== oldTs) newTs++;
+  for (const k in S.days) { S.days[k] = S.days[k].filter(x => x !== oldTs); if (!S.days[k].length) delete S.days[k]; }
+  const k = dayKey(newTs);
+  (S.days[k] ||= []).push(newTs); S.days[k].sort((a, b) => a - b);
+  if (S.trig[oldTs] !== undefined) { S.trig[newTs] = S.trig[oldTs]; if (newTs !== oldTs) delete S.trig[oldTs]; }
+  if (lastAdded === oldTs) lastAdded = newTs;
+  return newTs;
+}
+$('sheetTime').onfocus = () => clearTimeout(sheetTimer);
+$('sheetTime').onchange = e => {
+  if (!lastAdded || !e.target.value) return;
+  let t = atTime(dayKey(lastAdded), e.target.value);
+  if (t > Date.now()) t -= D; // Uhrzeit in der Zukunft = gestern
+  moveCig(lastAdded, t); save(); render();
+};
+function renderEntries() {
+  const day = $('entDay').value || today();
+  const list = (S.days[day] || []).slice().sort((a, b) => a - b);
+  $('entList').innerHTML = list.length ? list.map(ts => `<div class="cig"><input type="time" value="${hm(ts)}" data-ts="${ts}" aria-label="Zeit"><span>${S.trig[ts] ? esc(S.trig[ts]) : ''}</span><button data-del="${ts}" aria-label="Löschen">🗑</button></div>`).join('')
+    : '<p class="mut">Keine Zigaretten an diesem Tag.</p>';
+}
+$('entDay').onchange = renderEntries;
+$('entList').onchange = e => {
+  const ts = +e.target.dataset.ts; if (!ts || !e.target.value) return;
+  moveCig(ts, atTime(dayKey(ts), e.target.value)); save(); render();
+};
+$('entList').onclick = e => {
+  const ts = +e.target.dataset.del; if (!ts) return;
+  if (!confirm('Diesen Eintrag löschen?')) return;
+  for (const k in S.days) { S.days[k] = S.days[k].filter(x => x !== ts); if (!S.days[k].length) delete S.days[k]; }
+  delete S.trig[ts]; save(); render(true);
+};
+$('entAdd').onclick = () => {
+  const day = $('entDay').value || today();
+  let t = day === today() ? Date.now() : atTime(day, '12:00');
+  t = moveCig(-1, t); lastAdded = t;
+  save(); render(); openSheet();
 };
 
 // ---------- Rauchlust-SOS ----------
