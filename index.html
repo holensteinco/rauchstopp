@@ -4,36 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#e9ece6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b6e4f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#123528" media="(prefers-color-scheme: dark)">
 <title>Rauchstopp</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5/index.css">
 <style>
 :root{color-scheme:light dark;
-  --bg:#e9ece6;--paper:#f7f8f4;--ink:#142019;--soft:#56635b;--faint:#7d8982;--line:#cfd5cc;
-  --ember:#ef4f19;--ember-ink:#b3380c;--ember-soft:#f8d8ca;--oxy:#1d6a4f;--oxy-soft:#d3e7dc;--gold:#a87b12;
-  --paperstick:#ffffff;--filter:#d9a25f;--ash:#a3a8a0;
-  --on-accent:#fff;--got:#142019;--got-ink:#f7f8f4;--got-accent:#e0b44a;--got-edge:transparent;
-  --disp:"Archivo Variable","Archivo",system-ui,sans-serif;
+  --bg:#f5f7f6;--paper:#ffffff;--ink:#0f2a23;--soft:#55675f;--faint:#8fa199;--line:#dce3e0;
+  --ember:#e8622a;--ember-ink:#b3380c;--ember-soft:#fbe0d0;--oxy:#0b6e4f;--oxy-soft:#e3f1ea;--oxy-ink:#0b5a41;--gold:#a87b12;
+  --smoke:rgba(110,118,125,.42);--band:#0b6e4f;--on-band:#fff;--on-band-soft:#d2eadf;--btn:#0f2a23;--on-btn:#fff;
+  --on-accent:#fff;--got:#0f2a23;--got-ink:#f5f7f6;--got-accent:#e0b44a;--got-edge:transparent;
+  --disp:"Hanken Grotesk Variable","Hanken Grotesk",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0f1411;--paper:#18201b;--ink:#e7ede8;--soft:#9eaba3;--faint:#738078;--line:#29342d;
-  --ember:#ff6633;--ember-ink:#ff8a5c;--ember-soft:#3b2017;--oxy:#5ec59a;--oxy-soft:#16312a;--gold:#e3b64b;
-  --paperstick:#cfd5d0;--filter:#b9824a;--ash:#5d635e;
-  --on-accent:#0f1411;--got:#2e2712;--got-ink:#f1ead6;--got-accent:#f0c75e;--got-edge:#5a4a1e;
+  --bg:#0b1512;--paper:#12201b;--ink:#e6efeb;--soft:#93a79e;--faint:#5f7169;--line:#24342d;
+  --ember:#ff7a45;--ember-ink:#ff8a5c;--ember-soft:#3b2017;--oxy:#4cc99a;--oxy-soft:#183a2d;--oxy-ink:#9fe3c6;--gold:#e3b64b;
+  --smoke:rgba(205,210,215,.5);--band:#123528;--on-band:#e6efeb;--on-band-soft:#a9c7b9;--btn:#4cc99a;--on-btn:#0b1512;
+  --on-accent:#0b1512;--got:#2e2712;--got-ink:#f1ead6;--got-accent:#f0c75e;--got-edge:#5a4a1e;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{font:16px/1.45 var(--disp);color:var(--ink);background:var(--bg);
-  padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+  padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 main{max-width:460px;margin:0 auto;padding:10px 20px 28px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-html{accent-color:var(--ember);caret-color:var(--ember)}
-::selection{background:var(--ember-soft);color:var(--ink)}
+html{accent-color:var(--oxy);caret-color:var(--oxy)}
+::selection{background:var(--oxy-soft);color:var(--ink)}
 nav button,.gear,.lvl,.link,.cig button,.btn{transition:opacity .12s}
 nav button:active,.gear:active,.lvl:active,.link:active,.cig button:active,.btn:active{opacity:.6}
 .wide{font-stretch:125%;font-weight:800;letter-spacing:-.01em}
@@ -46,7 +46,7 @@ h2{font:700 14px/1.2 var(--disp);color:var(--soft);margin:30px 0 10px;padding-to
 /* Kopf */
 .top{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
 .top .brand{font:800 17px var(--disp);font-stretch:125%;flex:1;letter-spacing:-.01em}
-.top .brand i{color:var(--ember);font-style:normal}
+.top .brand i{font-style:normal}
 .lvl{position:relative;display:flex;align-items:baseline;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--soft)}
 .lvl b{color:var(--ink);font-stretch:125%;font-weight:800}
 .lvl::after{content:"";position:absolute;inset:-8px -2px}
@@ -54,34 +54,75 @@ h2{font:700 14px/1.2 var(--disp);color:var(--soft);margin:30px 0 10px;padding-to
 .gear.on{color:var(--ink)}
 .gear svg{width:22px;height:22px}
 
-/* Heute */
-.hero{padding:18px 0 4px}
-.hero .mut{display:block;margin-bottom:2px}
-.count{display:flex;align-items:baseline;gap:12px}
-.count .big{font:800 112px/0.95 var(--disp);font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.count .of{font-size:20px;color:var(--soft);font-weight:500}
-.count .of b{color:var(--ink);font-weight:800;font-stretch:125%}
-.over .count .big{color:var(--ember-ink)}
-.pack{display:flex;gap:5px;align-items:flex-end;height:84px;margin:18px 0 12px}
-.st{flex:1;max-width:22px;height:100%;border-radius:3px 3px 2px 2px;background:linear-gradient(to top,var(--filter) 0 27%,var(--paperstick) 27%);box-shadow:inset 0 0 0 1px var(--line);transition:height .35s cubic-bezier(.3,1.3,.5,1)}
-.st.s{height:34%;background:linear-gradient(to top,var(--filter) 0 78%,var(--ash) 78%)}
-.st.x{height:34%;background:linear-gradient(to top,var(--ember) 0 78%,var(--ash) 78%)}
-.st.n{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--ink)}
+/* Heute: Kopfband */
+.home .top,.home .hero{background:var(--band);color:var(--on-band);box-shadow:0 0 0 100vmax var(--band)}
+.home .top{margin:0;padding:8px 0 4px;clip-path:inset(-100vmax -100vmax 0)}
+.home .lvl{border-color:transparent;background:rgba(255,255,255,.12);color:var(--on-band-soft)}
+.home .lvl b,.home .gear{color:var(--on-band)}
+.home .top :focus-visible,.hero :focus-visible{outline-color:var(--on-band)}
+.hero{clip-path:inset(0 -100vmax);padding:10px 0 56px}
+.hero .mut{display:block;color:var(--on-band-soft)}
+.count{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px}
+.count>div:first-child{display:flex;align-items:baseline;gap:10px}
+.count .big{font:800 96px/0.95 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.count .of{font-size:20px;color:var(--on-band-soft)}
+.count .of b{color:var(--on-band);font-weight:800}
+.count .last{text-align:right;padding-bottom:8px;font-size:13px;color:var(--on-band-soft)}
+.count .last b{display:block;font-size:20px;font-weight:700;color:var(--on-band)}
+.day{margin-top:14px;padding:10px 14px 8px;border-radius:14px;background:rgba(255,255,255,.1)}
+.day .mut{font-size:13px}
+.track{position:relative;height:36px}
+.track::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;border-radius:1px;background:var(--on-band);opacity:.3}
+.track .past{position:absolute;left:0;top:22px;height:2px;border-radius:1px;background:var(--on-band)}
+.track i{position:absolute;top:17px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 2px var(--on-band)}
+.track .now{position:absolute;top:12px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--on-band)}
+.track .now::before{content:"Jetzt";position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--on-band-soft)}
+
+/* Heute: Packung */
+.packcard{position:relative;margin-top:-40px;scroll-margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.pack{display:flex;gap:4px;align-items:flex-end;height:120px}
 .pack.none{height:auto;font-size:15px;color:var(--oxy);font-weight:700}
-.verdict{font-size:17px;font-weight:600;margin-bottom:18px}
-.verdict span{color:var(--soft);font-weight:400;margin-left:10px}
+.smk{flex:1;max-width:22px;height:120px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:3px}
+.smk .f{height:30px;flex:none;border-radius:0 0 2px 2px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.3) 38%,rgba(0,0,0,.05) 62%,rgba(0,0,0,.34)),radial-gradient(circle,rgba(110,55,10,.5) 0 .7px,transparent 1.1px) 0 0/3px 3px,#d39752;box-shadow:inset 0 2px 0 #e9cf86,inset 0 3px 0 rgba(0,0,0,.15)}
+.smk .p{height:87px;flex:none;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.95) 38%,rgba(0,0,0,.03) 62%,rgba(0,0,0,.22)),#f3f1ea}
+.smk .p.s{height:9px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.45) 40%,rgba(0,0,0,.28)),linear-gradient(to top,#eeebe2 0 30%,#8a7462 58%,#2b2420)}
+.smk .t{height:3px;flex:none;border-radius:2px 2px 0 0;background:radial-gradient(circle,#3e220e 0 .8px,transparent 1.2px) 0 0/2px 2px,#8a5a2b}
+.smk .e{height:4px;flex:none;background:linear-gradient(90deg,#7e1a06,#ff6a1a 30%,#ffe08a 50%,#ff6a1a 70%,#7e1a06);box-shadow:0 0 9px 3px rgba(255,105,25,.6),0 -2px 6px rgba(255,170,60,.5);animation:glow .9s ease-in-out infinite alternate}
+.smk .a{height:11px;flex:none;border-radius:45% 55% 15% 15%/55% 65% 10% 10%;background:radial-gradient(circle,rgba(50,50,50,.55) 0 .6px,transparent 1px) 0 0/3px 3px,linear-gradient(90deg,#77756f,#d2d0c9 40%,#9c9a93 70%,#686661)}
+.smk .sm{position:relative;height:0;flex:none}
+.smk .k{position:absolute;bottom:0;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--smoke);filter:blur(3px);opacity:0;animation:smoke 2.8s ease-out infinite}
+.smk .k+.k{animation-delay:1.4s}
+.smk.burning .p{animation:burn 5s linear forwards}.smk.burning .a{animation:ash 5s linear forwards}
+.smk.n{box-shadow:0 0 0 1.5px var(--paper),0 0 0 3px var(--ink)}
+.smk.x{box-shadow:0 4px 0 -1px var(--ember)}
+@keyframes burn{from{height:83px}to{height:9px}}@keyframes ash{from{height:2px}to{height:11px}}
+@keyframes glow{from{filter:brightness(.8) saturate(.9)}to{filter:brightness(1.3) saturate(1.2)}}
+@keyframes smoke{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.75}100%{transform:translate(7px,-52px) scale(2.4);opacity:0}}
+@media (prefers-color-scheme:dark){.pack{filter:brightness(.9)}}
+.verdict{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:17px;font-weight:700;margin-top:12px}
+.verdict span{color:var(--soft);font-weight:400;font-size:14px;text-align:right}
 .over .verdict{color:var(--ember-ink)}
-.log{width:100%;height:74px;border-radius:14px;background:var(--ember);color:var(--on-accent);display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:700;touch-action:manipulation;transition:transform .1s}
-.log svg{width:24px;height:24px}
+
+/* Heute: Dosierplan, Aktionen */
+.plan{margin-top:16px}
+.plan .mut{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+#plan{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+#plan div{padding:8px 0 7px;text-align:center}
+#plan div+div{border-left:1px solid var(--line)}
+#plan small{display:block;font-size:12px;color:var(--soft)}
+#plan b{font-size:20px;font-weight:800}
+#plan .on,#plan .on small{background:var(--oxy-soft);color:var(--oxy-ink)}
+.log{width:100%;height:60px;margin-top:16px;border-radius:14px;background:var(--btn);color:var(--on-btn);display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:700;touch-action:manipulation;transition:transform .1s}
+.log svg{width:22px;height:22px}
 .log:active{transform:scale(.97)}
 .log.pop{animation:pop .3s}
 @keyframes pop{40%{transform:scale(.95)}100%{transform:scale(1)}}
-.since{display:flex;justify-content:space-between;align-items:baseline;padding:16px 2px;border-bottom:1px solid var(--line)}
-.since b{font-size:20px;font-weight:800;font-stretch:125%}
-.sos{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:12px;background:var(--oxy-soft);color:var(--oxy);font-weight:700;font-size:17px;margin-top:16px;text-align:left}
-.sos small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.sos{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:60px;border-radius:14px;background:var(--oxy-soft);color:var(--oxy-ink);font-weight:700;font-size:17px;margin-top:10px;text-align:left}
+.sos>span{flex:1}
+.sos small{display:block;font-weight:500;font-size:14px}
 .sos:active{transform:scale(.98)}
-.sos svg{width:22px;height:22px;flex:none}
+.sos svg{width:22px;height:22px;flex:none}.sos svg:first-child{width:26px;height:26px}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;background:var(--paper);border-radius:10px}
 .stat{padding:14px 12px}
@@ -147,17 +188,18 @@ h2{font:700 14px/1.2 var(--disp);color:var(--soft);margin:30px 0 10px;padding-to
 label{display:block;margin:14px 0 6px;font-size:14px;color:var(--soft)}
 input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .btn{width:100%;padding:16px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:19px;margin-top:18px}
-.btn.air{background:var(--ember);color:var(--on-accent)}
+.btn.air{background:var(--btn);color:var(--on-btn)}
 .btn.oxy{background:var(--oxy);color:var(--on-accent)}
 .link{width:100%;padding:12px;color:var(--soft);font-size:15px}
 .danger{color:var(--ember-ink)}
 
 /* Navigation */
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:flex;width:100%;max-width:460px}
-nav button{flex:1;font-size:13px;font-weight:600;color:var(--soft);padding:16px 0 18px;position:relative}
-nav button.on{color:var(--ink)}
-nav button.on::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:3px;background:var(--ember);border-radius:0 0 3px 3px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--soft);padding:10px 0 12px}
+nav svg{width:24px;height:24px;stroke-width:1.8}
+nav button.on{color:var(--oxy)}
+nav button.on svg{stroke-width:2.4}
 
 /* Sheets & Overlays */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-radius:18px 18px 0 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.2),0 0 0 1px var(--line);transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.9,.3,1);max-width:460px;margin:0 auto}
@@ -219,14 +261,17 @@ nav button.on::before{content:"";position:absolute;top:-1px;left:30%;right:30%;h
   <section id="v-today" hidden>
     <div class="hero" id="hero">
       <span class="mut" id="tHint">heute</span>
-      <div class="count"><span class="big" id="tCount">0</span><span class="of">von <b id="tLimit">0</b></span></div>
+      <div class="count"><div><span class="big" id="tCount">0</span><span class="of">von <b id="tLimit">0</b> heute</span></div><div class="last">Letzte vor<b class="num" id="since">–</b></div></div>
+      <div class="day"><span class="mut">Dein Tag</span><div class="track" id="track" role="img"></div><div class="hl"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>
+    </div>
+    <div class="packcard">
       <div class="pack" id="pack" aria-hidden="true"></div>
       <p class="verdict" id="tVerdict"></p>
     </div>
-    <button class="log" id="ring" aria-label="Eine Zigarette erfassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Zigarette erfassen</button>
-    <div class="since"><span class="mut">Letzte Zigarette vor</span><b class="num" id="since">–</b></div>
+    <div class="plan" id="planBox"><span class="mut">Dosierplan</span><div id="plan"></div></div>
+    <button class="log" id="ring" aria-label="Eine Zigarette erfassen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Zigarette erfassen</button>
 
-    <button class="sos" id="sosBtn"><span>Ich habe Rauchlust<small>Eine Minute atmen, dann entscheiden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="sos" id="sosBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/></svg><span>Ich habe Rauchlust<small>Eine Minute atmen, dann entscheiden</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 
     <div class="stats">
       <div class="stat"><b class="num" id="saved">0</b><span>CHF gespart</span></div>
@@ -324,10 +369,10 @@ nav button.on::before{content:"";position:absolute;top:-1px;left:30%;right:30%;h
 </main>
 
 <nav id="nav" hidden><div>
-  <button data-v="today" class="on">Heute</button>
-  <button data-v="hist">Verlauf</button>
-  <button data-v="ach">Erfolge</button>
-  <button data-v="body">Körper</button>
+  <button data-v="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg>Heute</button>
+  <button data-v="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Verlauf</button>
+  <button data-v="ach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 14l-2 7 5-3 5 3-2-7"/></svg>Erfolge</button>
+  <button data-v="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Körper</button>
 </div></nav>
 
 <!-- Auslöser-Sheet nach dem Erfassen -->
@@ -526,6 +571,7 @@ function render(silent) {
   for (const v of ['today', 'hist', 'ach', 'body', 'set']) $('v-' + v).hidden = !S.setup || view !== v;
   document.querySelectorAll('nav button').forEach(b => { const on = b.dataset.v === view; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   $('gear').classList.toggle('on', view === 'set'); $('gear').setAttribute('aria-pressed', view === 'set');
+  document.body.classList.toggle('home', S.setup && view === 'today');
   if (!S.setup) return;
 
   let st = stats();
@@ -540,11 +586,24 @@ function render(silent) {
   // Heute
   const { c, lim, t } = st, left = dayDiff(t, S.quit);
   $('tCount').textContent = c; $('tLimit').textContent = lim;
-  $('hero').classList.toggle('over', c > lim);
-  $('tHint').textContent = left > 0 ? `Heute, noch ${left} Tage bis Rauchstopp` : 'Heute, rauchfreie Phase';
-  const k = Math.min(Math.max(lim, c), 30);
-  $('pack').classList.toggle('none', k === 0);
-  $('pack').innerHTML = k === 0 ? 'Rauchfrei heute.' : Array.from({ length: k }, (_, i) => `<i class="st ${i < c ? (i < lim ? 's' : 'x') : (i === c ? 'n' : '')}"></i>`).join('');
+  $('v-today').classList.toggle('over', c > lim);
+  $('tHint').textContent = left > 0 ? `Tag ${dayDiff(S.start, t) + 1} von ${dayDiff(S.start, S.quit)} · Rauchstopp am ${new Date(S.quit + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'long' })}` : 'Heute, rauchfreie Phase';
+  const k = Math.min(Math.max(lim, c), 30), sig = [k, c, lim, burnIdx].join();
+  if (sig !== packSig) { // ponytail: nur neu zeichnen wenn sich etwas ändert, sonst startet die Brenn-Animation neu
+    packSig = sig;
+    $('pack').classList.toggle('none', k === 0);
+    $('pack').innerHTML = k === 0 ? 'Rauchfrei heute.' : Array.from({ length: k }, (_, i) =>
+      i === burnIdx && i < c ? '<i class="smk burning"><i class="sm"><i class="k"></i><i class="k"></i></i><i class="a"></i><i class="e"></i><i class="p"></i><i class="f"></i></i>'
+      : i < c ? `<i class="smk${i >= lim ? ' x' : ''}"><i class="p s"></i><i class="f"></i></i>`
+      : `<i class="smk${i === c ? ' n' : ''}"><i class="t"></i><i class="p"></i><i class="f"></i></i>`).join('');
+  }
+  const mins = x => { const d = new Date(x); return (d.getHours() * 60 + d.getMinutes()) / 14.4; };
+  const todays = (S.days[t] || []).slice().sort((a, b) => a - b), nowP = mins(st.now);
+  $('track').innerHTML = `<span class="past" style="width:${nowP}%"></span>` + todays.map(x => `<i style="left:${mins(x)}%"></i>`).join('') + `<span class="now" style="left:${nowP}%"></span>`;
+  $('track').setAttribute('aria-label', (todays.length ? 'Heute geraucht um ' + todays.map(hm).join(', ') : 'Heute noch keine Zigarette') + ', jetzt ' + hm(st.now));
+  $('planBox').hidden = left <= 0;
+  $('plan').innerHTML = [...Array(7)].map((_, i) => { const d = addDays(t, i);
+    return `<div${i ? '' : ' class="on"'}><small>${i ? new Date(d + 'T12:00').toLocaleDateString('de-CH', { weekday: 'short' }).replace('.', '') : 'Heute'}</small><b>${limitFor(d)}</b></div>`; }).join('');
   $('tVerdict').innerHTML = c > lim ? `${c - lim} über dem Limit <span>Morgen ist ein neuer Tag.</span>`
     : lim === 0 ? 'Ziel: keine einzige.' : `Noch ${lim - c} erlaubt <span>Morgen ${limitFor(addDays(t, 1))}</span>`;
   $('since').textContent = st.last ? dur(st.freeMs) : 'noch keine erfasst';
@@ -579,8 +638,8 @@ function render(silent) {
   $('good').textContent = st.good + '/' + st.n;
   const hrs = Array(24).fill(0), since14 = st.now - 14 * D;
   st.times.forEach(x => { if (x > since14) hrs[new Date(x).getHours()]++; });
-  const hm = Math.max(1, ...hrs);
-  $('hours').innerHTML = hrs.map(v => `<i style="height:${v / hm * 100}%" title="${v}"></i>`).join('');
+  const hmax = Math.max(1, ...hrs);
+  $('hours').innerHTML = hrs.map(v => `<i style="height:${v / hmax * 100}%" title="${v}"></i>`).join('');
   const tc = {}; Object.values(S.trig).forEach(x => tc[x] = (tc[x] || 0) + 1);
   const tl = Object.entries(tc).sort((a, b) => b[1] - a[1]), tm = tl[0]?.[1] || 1;
   $('trigs').innerHTML = tl.length ? tl.map(([k, v]) => `<div class="trow"><span>${esc(k)}</span><div class="bar"><i style="width:${v / tm * 100}%"></i></div><b>${v}</b></div>`).join('')
@@ -615,7 +674,7 @@ function render(silent) {
 }
 
 // ---------- Erfassen ----------
-let lastAdded = null, sheetTimer = null;
+let lastAdded = null, sheetTimer = null, burnIdx = null, burnTimer = null, packSig = '';
 function setMode(pick) { $('tNow').classList.toggle('on', !pick); $('tPick').classList.toggle('on', pick); $('tNow').setAttribute('aria-checked', !pick); $('tPick').setAttribute('aria-checked', pick); $('pickRow').hidden = !pick; }
 function openSheet(pick = false) { setMode(pick); if (lastAdded) $('sheetTime').value = hm(lastAdded); $('trigSheet').classList.add('open'); clearTimeout(sheetTimer); sheetTimer = setTimeout(closeSheet, 8000); }
 function closeSheet() { $('trigSheet').classList.remove('open'); clearTimeout(sheetTimer); }
@@ -623,6 +682,11 @@ function addCig() {
   const t = today(), ts = Date.now();
   (S.days[t] ||= []).push(ts); lastAdded = ts;
   navigator.vibrate?.(25);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    burnIdx = count(t) - 1; clearTimeout(burnTimer);
+    burnTimer = setTimeout(() => { burnIdx = null; render(true); }, 5200);
+    document.querySelector('.packcard').scrollIntoView({ block: 'start', behavior: 'smooth' }); // Packung über dem Auslöser-Sheet zeigen
+  }
   $('ring').classList.remove('pop'); void $('ring').offsetWidth; $('ring').classList.add('pop');
   save(); render(); openSheet();
 }
@@ -636,7 +700,7 @@ $('skip').onclick = closeSheet;
 $('undo').onclick = () => {
   if (lastAdded) {
     for (const k in S.days) S.days[k] = S.days[k].filter(x => x !== lastAdded);
-    delete S.trig[lastAdded]; lastAdded = null; save(); render(true);
+    delete S.trig[lastAdded]; lastAdded = null; burnIdx = null; save(); render(true);
   }
   closeSheet();
 };
